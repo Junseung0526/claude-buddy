@@ -2,6 +2,10 @@
 
 All notable changes to Claude Buddy. Downloads are on the [Releases](https://github.com/Junseung0526/claude-buddy/releases) page.
 
+## [1.8.1] - 2026-11-05
+### Fixed
+- Antigravity (Gemini) CLI: the first turn of a new conversation was not shown as working, because the current CLI logs it as "Streaming conversation" instead of "user message to conversation".
+
 ## [1.8.0] - 2026-11-05
 ### Changed
 - The character has a 3D block look: the side facing away is shaded darker, and it flips when the character turns.
@@ -81,6 +85,7 @@ All notable changes to Claude Buddy. Downloads are on the [Releases](https://git
 ## [1.0.0] - 2026-10-29
 - First release for macOS (Apple Silicon).
 
+[1.8.1]: https://github.com/Junseung0526/claude-buddy/releases/tag/v1.8.1
 [1.8.0]: https://github.com/Junseung0526/claude-buddy/releases/tag/v1.8.0
 [1.7.1]: https://github.com/Junseung0526/claude-buddy/releases/tag/v1.7.1
 [1.7.0]: https://github.com/Junseung0526/claude-buddy/releases/tag/v1.7.0

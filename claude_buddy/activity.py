@@ -258,7 +258,7 @@ class AgyTail(Tail):
             return
         # shortcut: 로그 시각에 연도가 없어 올해로 가정, 연말연시 자정 무렵 한 턴은 어긋날 수 있음
         ts = datetime.datetime.strptime(f"{datetime.date.today().year}{m[1].decode()} {m[2].decode()}", "%Y%m%d %H:%M:%S").timestamp()
-        if b"user message to conversation" in line:
+        if b"user message to conversation" in line or b"Streaming conversation " in line:  # 새 CLI는 새 대화 첫 턴을 이렇게만 남김
             self.label, self.ended, self.last = "새 요청 받음", False, ts
         elif b"Tool confirmation for conversation" in line:
             step = re.search(rb"step (\d+)", line)
