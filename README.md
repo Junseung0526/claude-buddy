@@ -70,7 +70,7 @@ A pixel-art character inspired by the Claude mascot walks along the bottom of yo
   The dot on the left of the label is orange while working and green when done.
 
 - While working, the character types in place and shows a **prop animation for the kind of task**, as in the table above. If a step takes longer than 10 seconds, the elapsed time is added to the label (`· 20s`, `· 2m`). The Codex and Antigravity characters do the same.
-- **Battery saving**: it draws at 60 fps only while walking or jumping, 20 fps while standing still and 2 fps while hidden. Nothing is redrawn if nothing changed on screen.
+- **Battery saving**: it draws at 60 fps only while walking or jumping, 30 fps while standing still and 2 fps while hidden. Nothing is redrawn if nothing changed on screen.
 - **"Needs you" alert**: when Claude Code is waiting for your answer to a question (AskUserQuestion, plan approval), the character waves, shows "Check this!" and plays a sound with a macOS notification. Waiting for permission isn't written to the session log, so the app assumes it when an edit, write or web-fetch tool has had no result for more than 8 seconds. Shell commands (Bash) are excluded because they can legitimately take a long time.
 - **Long task finished**: when a task that took more than a minute finishes, you get a macOS notification, even if you're looking at another app.
 - **Reacts to command and test results**: when Claude Code runs tests, the character jumps with "Passed!" or looks sad with "Tests failed..". A failed command gets a surprised "Oops, error!" (at most once every 20 seconds). Commands you declined are ignored.

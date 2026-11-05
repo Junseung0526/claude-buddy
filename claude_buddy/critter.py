@@ -6,7 +6,7 @@ import time
 
 import objc
 from AppKit import (
-    NSAffineTransform, NSBezierPath, NSEvent, NSFont, NSFontAttributeName, NSForegroundColorAttributeName, NSGraphicsContext, NSMakeRect,
+    NSAffineTransform, NSBezierPath, NSColor, NSEvent, NSFont, NSFontAttributeName, NSForegroundColorAttributeName, NSGraphicsContext, NSMakeRect,
     NSMenu, NSString, NSView,
 )
 
@@ -45,7 +45,8 @@ class CharView(NSView):
 
 def draw_critter(c, s):
     P, W = c.P, c.W
-    body, hi, lo = c.cols
+    body, _, lo = c.cols
+    d = getattr(c, "dir", 1)
     base = P * 0.7
     if s["shadow"]:
         rgb("#000000", 0.16).setFill()
@@ -70,13 +71,11 @@ def draw_critter(c, s):
     k = bw / (8 * P)
     for i, cx in enumerate((0, 2, 5, 7)):  # 다리: 윗끝이 몸통 속까지 이어져 틈이 안 생김
         lift = s["legA"] if i % 2 == 0 else s["legB"]
-        fill(bx + cx * P * k, base + lift, P, by + P * 0.5 - base - lift, lo if i in (1, 3) else body)
-    fill(bx, by, bw, bh, body)
-    fill(bx, by, bw, P * 0.5, lo)  # 아래 그늘
-    fill(bx + P * 0.8, by + bh - P * 0.7, P * 1.6, P * 0.35, hi)  # 반짝이
+        blob(bx + cx * P * k, base + lift, P, by + P * 0.5 - base - lift, lo if i in (1, 3) else body, P, d)
     ay = by + bh * 0.25
-    fill(bx - 2 * P, ay + s["armL"], 2 * P, P, body)
-    fill(bx + bw, ay + s["armR"], 2 * P, P, body)
+    blob(bx - 2 * P, ay + s["armL"], 2 * P, P, body, P, d)  # 팔은 몸 뒤에서 나옴
+    blob(bx + bw, ay + s["armR"], 2 * P, P, body, P, d)
+    blob(bx, by, bw, bh, body, P, d)
     face, ey = s["face"], by + bh * 0.55 + s["lookY"]
     for n, cx in enumerate((3, 8)):
         ex = bx + (cx - 2) * P * k + s["lookX"]
@@ -143,6 +142,22 @@ def draw_critter(c, s):
         lift = min(HAT_H.get(getattr(c, "hat", "none"), 0), 2) * P  # 모자 위로
         ns.drawAtPoint_withAttributes_((max(0, min(bx + bw + P * 0.5 - size.width / 2, W - size.width)), by + bh + P * 0.4 + lift + s["emoteRise"]), attrs)
 
+
+_shades = {}
+
+
+def _shade(color, k):
+    key = (color.redComponent(), color.greenComponent(), color.blueComponent(), k)
+    if key not in _shades:
+        _shades[key] = color.blendedColorWithFraction_ofColor_(1 - k, NSColor.blackColor())
+    return _shades[key]
+
+
+def blob(x, y, w, h, color, P, d):
+    """납작한 블록: 앞면은 제 색, 보는 방향 반대쪽 옆면만 어둡게 해서 상자처럼 입체감."""
+    fill(x, y, w, h, color)
+    sw = min(w * 0.25, P)
+    fill(x if d >= 0 else x + w - sw, y, sw, h, _shade(color, 0.78))
 
 # 모자: (가로 시작, 세로 시작, 너비, 높이, 색) - 가로는 몸통 가운데 기준 P*k, 세로는 머리 위 기준 P 단위
 RED, RED_D, GOLD, BLUE, BLUE_D, PINK2, WHITE = "#D94F4F", "#A93A3A", "#F2C14E", "#5B7FC7", "#41609E", "#E26D8E", "#FFFFFF"
@@ -390,7 +405,7 @@ class Critter:
 
     def render(self):
         # 배터리: 창 이동·다시 그리기는 화면에서 달라질 때만 (0.5pt 단위)
-        pos = (round(self.x), round(self.y))
+        pos = (round(self.x * 2) / 2, round(self.y * 2) / 2)  # 레티나 반 픽셀 단위로 움직여 덜 끊김
         if pos != self.drawn_pos:
             self.drawn_pos = pos
             self.win.setFrameOrigin_(pos)
@@ -479,7 +494,7 @@ class Critter:
         if typing:  # 타닥타닥
             armL, armR = abs(math.sin(now * 14)) * P * 0.6, abs(math.cos(now * 14)) * P * 0.6
         elif st == "dance":  # 양팔 번갈아 번쩍
-            armL, armR = (P * 1.6, 0.0) if math.sin(now * 3) > 0 else (0.0, P * 1.6)
+            armL, armR = P * 1.6 * max(0.0, math.sin(now * 3)), P * 1.6 * max(0.0, -math.sin(now * 3))
         elif st in ("stretch", "yawn"):  # 기지개
             up = P * (2.0 if st == "stretch" else 0.9) * (ease if age < 1.6 else max(0.0, 1 - (age - 1.6) / 0.4))
             armL = armR = up

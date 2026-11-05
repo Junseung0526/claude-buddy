@@ -103,7 +103,7 @@ class Buddy:
         c.drawn_key = None  # 모습이 바뀌었으니 다시 그리게
 
     def set_rate(self, fps):
-        """배터리: 움직일 때만 60fps, 가만히 있으면 20fps, 숨었으면 2fps."""
+        """배터리: 움직일 때만 60fps, 가만히 있으면 30fps, 숨었으면 2fps."""
         if fps == self.fps:
             return
         if self.timer:
@@ -386,7 +386,7 @@ class Buddy:
             self.close_bubble()
         self.chip.place(c.cx, c.y + c.H, not self.bubble and c.state != "held")
         c.work_kind = label_kind(self.activity.main.label) if c.state == "work" and self.activity.main else None
-        self.set_rate(60 if self.lively() else 20)
+        self.set_rate(60 if self.lively() else 30)
 
     def all_windows(self):
         ws = [self.main.win] + [m.win for m in self.minis.values()]

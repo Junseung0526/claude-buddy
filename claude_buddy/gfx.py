@@ -1,6 +1,7 @@
 """색·그리기 도우미, 떠 있는 투명 창, 라벨, 효과음."""
 
 import json
+from functools import lru_cache
 import subprocess
 
 from AppKit import (
@@ -8,6 +9,7 @@ from AppKit import (
 )
 
 
+@lru_cache(maxsize=256)  # 배터리: 매 프레임 같은 색을 새로 만들지 않게
 def rgb(h, a=1.0):
     return NSColor.colorWithSRGBRed_green_blue_alpha_(int(h[1:3], 16) / 255, int(h[3:5], 16) / 255, int(h[5:7], 16) / 255, a)
 
@@ -36,7 +38,7 @@ MINI_COLORS = ["#E39A5B", "#C96B4E", "#E0866F", "#D98E4A", "#CF7A63", "#E5A177"]
 
 def fill(x, y, w, h, color):
     color.setFill()
-    NSBezierPath.fillRect_(NSMakeRect(x, y, w, h))
+    NSBezierPath.fillRect_(((x, y), (w, h)))
 
 
 def floating_window(rect, cls=NSWindow):

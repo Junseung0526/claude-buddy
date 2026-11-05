@@ -2,6 +2,13 @@
 
 All notable changes to Claude Buddy. Downloads are on the [Releases](https://github.com/Junseung0526/claude-buddy/releases) page.
 
+## [1.8.0] - 2026-11-05
+### Changed
+- The character has a 3D block look: the side facing away is shaded darker, and it flips when the character turns.
+- Smoother motion: the character moves in half-point steps, idle animations run at 30 fps instead of 20, and dance arms swing instead of snapping.
+### Performance
+- Colors are cached and rectangles are filled with fewer calls, so CPU use stays the same as 1.7.1 or slightly lower despite the smoother motion.
+
 ## [1.7.1] - 2026-10-30
 ### Fixed
 - Labels on other sessions' characters stayed in Korean in other languages.
@@ -74,6 +81,9 @@ All notable changes to Claude Buddy. Downloads are on the [Releases](https://git
 ## [1.0.0] - 2026-10-29
 - First release for macOS (Apple Silicon).
 
+[1.8.0]: https://github.com/Junseung0526/claude-buddy/releases/tag/v1.8.0
+[1.7.1]: https://github.com/Junseung0526/claude-buddy/releases/tag/v1.7.1
+[1.7.0]: https://github.com/Junseung0526/claude-buddy/releases/tag/v1.7.0
 [1.6.0]: https://github.com/Junseung0526/claude-buddy/releases/tag/v1.6.0
 [1.5.1]: https://github.com/Junseung0526/claude-buddy/releases/tag/v1.5.1
 [1.5.0]: https://github.com/Junseung0526/claude-buddy/releases/tag/v1.5.0

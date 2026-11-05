@@ -70,7 +70,7 @@ Un personaje en pixel art inspirado en la mascota de Claude camina por la parte 
   El punto a la izquierda de la etiqueta es naranja mientras trabaja y verde al terminar.
 
 - Mientras trabaja, el personaje teclea en su sitio y muestra una **animación con un accesorio según el tipo de tarea**, como en la tabla. Si un paso dura más de 10 segundos, se añade el tiempo transcurrido a la etiqueta (`· 20 s`, `· 2 min`). Los personajes de Codex y Antigravity hacen lo mismo.
-- **Ahorro de batería**: dibuja a 60 fps solo al caminar o saltar, a 20 fps cuando está quieto y a 2 fps cuando está oculto. Si nada cambia en pantalla, no se redibuja.
+- **Ahorro de batería**: dibuja a 60 fps solo al caminar o saltar, a 30 fps cuando está quieto y a 2 fps cuando está oculto. Si nada cambia en pantalla, no se redibuja.
 - **Aviso de "requiere atención"**: cuando Claude Code espera tu respuesta a una pregunta (AskUserQuestion, aprobación del plan), el personaje saluda con la mano, muestra "¡Revisa esto!" y avisa con un sonido y una notificación de macOS. La espera de permisos no se escribe en el registro de la sesión, así que la app la supone cuando una herramienta de edición, escritura o descarga web lleva más de 8 segundos sin resultado. Los comandos de shell (Bash) quedan fuera porque pueden tardar mucho legítimamente.
 - **Aviso al terminar tareas largas**: cuando termina una tarea que duró más de un minuto, recibes una notificación de macOS aunque estés mirando otra app.
 - **Reacciona a comandos y tests**: cuando Claude Code ejecuta tests, salta con "¡Pasó!" si pasan o se pone triste con "Fallaron.." si fallan. Si un comando falla, se sorprende con "¡Uy, error!" (como mucho cada 20 segundos). Los comandos que rechazaste no cuentan.
