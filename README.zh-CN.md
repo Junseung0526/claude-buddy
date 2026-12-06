@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Junseung0526/claude-buddy/releases/latest/download/Claude-Buddy-macOS-arm64.zip"><b>⬇ 下载 macOS 版</b></a>
+  <a href="https://github.com/Junseung0526/claude-buddy/releases/latest/download/Claude-Buddy-macOS-arm64.dmg"><b>⬇ 下载 macOS 版</b></a>
 </p>
 
 <p align="center"><a href="README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ja.md">日本語</a> · <b>简体中文</b> · <a href="README.es.md">Español</a></p>
@@ -175,11 +175,11 @@
 
 ### 1. 下载
 
-从 [Releases](https://github.com/Junseung0526/claude-buddy/releases/latest) 下载 `Claude-Buddy-macOS-arm64.zip` 并解压。
+从 [Releases](https://github.com/Junseung0526/claude-buddy/releases/latest) 下载 `Claude-Buddy-macOS-arm64.dmg` 并打开。(也有内含同一应用的 `.zip`。)
 
 ### 2. 移到"应用程序"
 
-把 `Claude Buddy.app` 拖到"应用程序"文件夹。
+在打开的窗口中，把 `Claude Buddy.app` 拖到"应用程序"文件夹。**更新时**先退出 Claude Buddy，再同样拖过去并选择**替换**。设置会保留。
 
 ### 3. 首次运行时允许
 
