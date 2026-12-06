@@ -146,7 +146,7 @@ Un personaje en pixel art inspirado en la mascota de Claude camina por la parte 
 
 ### 4. Reacciones del día a día
 - **Lejos del teclado**: tras 5 minutos sin actividad se duerme, y te recibe con "¡Bienvenido!" al volver.
-- **Recordatorio de descanso**: tras 50 minutos de uso sin pausa, te recuerda que te estires.
+- **Recordatorio de descanso**: tras 50 minutos de uso sin pausa, te recuerda que te estires. Está desactivado por defecto; actívalo en Ajustes → **Recordatorio de descanso cada 50 min**.
 - **De madrugada**: entre las 0:00 y las 5:00 parece tener sueño y te sugiere dejarlo por hoy, una vez por noche.
 
 ### 5. Comodidad
@@ -245,6 +245,7 @@ Cámbialos en la ventana de **Ajustes** (menú → **Ajustes…** o `⌘,`). Los
 | Velocidad | `speed` | Lenta / Normal / Rápida | Normal (`55`) |
 | Sonido | `sound` | Sí / No | Sí |
 | Notificaciones (atención, tareas largas) | `notify` | Sí / No | Sí |
+| Recordatorio de descanso cada 50 min | `breaks` | Sí / No | No |
 | Idioma | `lang` | Usar idioma del sistema (`auto`) / 한국어 (`ko`) / English (`en`) / 日本語 (`ja`) / 简体中文 (`zh`) / Español (`es`) | Idioma del sistema (coreano para quien ya usaba la app antes de añadir idiomas) |
 | Subir a las ventanas | `windows` | Sí / No | Sí |
 | Mostrar trabajo de agentes | `activity` | Sí / No | Sí |
