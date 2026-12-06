@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Junseung0526/claude-buddy/releases/latest/download/Claude-Buddy-macOS-arm64.zip"><b>⬇ Download for macOS</b></a>
+  <a href="https://github.com/Junseung0526/claude-buddy/releases/latest/download/Claude-Buddy-macOS-arm64.dmg"><b>⬇ Download for macOS</b></a>
 </p>
 
 <p align="center"><b>English</b> · <a href="README.ko.md">한국어</a> · <a href="README.ja.md">日本語</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.es.md">Español</a></p>
@@ -175,11 +175,11 @@ A pixel-art character inspired by the Claude mascot walks along the bottom of yo
 
 ### 1. Download
 
-Get `Claude-Buddy-macOS-arm64.zip` from [Releases](https://github.com/Junseung0526/claude-buddy/releases/latest) and unzip it.
+Get `Claude-Buddy-macOS-arm64.dmg` from [Releases](https://github.com/Junseung0526/claude-buddy/releases/latest) and open it. (A `.zip` with the same app is there too.)
 
 ### 2. Move it to Applications
 
-Drag `Claude Buddy.app` into the Applications folder.
+In the window that opens, drag `Claude Buddy.app` onto the Applications folder. **To update**, quit Claude Buddy first, then do the same and choose **Replace**. Your settings are kept.
 
 ### 3. Allow it the first time
 
