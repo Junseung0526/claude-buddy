@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Junseung0526/claude-buddy/releases/latest/download/Claude-Buddy-macOS-arm64.zip"><b>⬇ Descargar para macOS</b></a>
+  <a href="https://github.com/Junseung0526/claude-buddy/releases/latest/download/Claude-Buddy-macOS-arm64.dmg"><b>⬇ Descargar para macOS</b></a>
 </p>
 
 <p align="center"><a href="README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ja.md">日本語</a> · <a href="README.zh-CN.md">简体中文</a> · <b>Español</b></p>
@@ -175,11 +175,11 @@ Un personaje en pixel art inspirado en la mascota de Claude camina por la parte 
 
 ### 1. Descargar
 
-Descarga `Claude-Buddy-macOS-arm64.zip` desde [Releases](https://github.com/Junseung0526/claude-buddy/releases/latest) y descomprímelo.
+Descarga `Claude-Buddy-macOS-arm64.dmg` desde [Releases](https://github.com/Junseung0526/claude-buddy/releases/latest) y ábrelo. (También hay un `.zip` con la misma app.)
 
 ### 2. Moverlo a Aplicaciones
 
-Arrastra `Claude Buddy.app` a la carpeta Aplicaciones.
+En la ventana que se abre, arrastra `Claude Buddy.app` a la carpeta Aplicaciones. **Para actualizar**, cierra antes Claude Buddy, haz lo mismo y elige **Reemplazar**. Tus ajustes se conservan.
 
 ### 3. Permitirlo la primera vez
 
