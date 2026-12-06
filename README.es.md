@@ -11,6 +11,7 @@
   <a href="https://github.com/Junseung0526/claude-buddy/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/Junseung0526/claude-buddy/total?color=D97757"></a>
   <img alt="macOS Apple Silicon" src="https://img.shields.io/badge/macOS-Apple%20Silicon-black?logo=apple">
   <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white">
+  <a href="https://github.com/Junseung0526/claude-buddy/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Junseung0526/claude-buddy?style=flat&color=D97757&logo=github"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"></a>
 </p>
 
@@ -25,6 +26,14 @@
 ![Personajes de Claude Code, Antigravity y Codex](docs/characters.png)
 
 Un personaje en pixel art inspirado en la mascota de Claude camina por la parte inferior de la pantalla y por encima de las ventanas de otras apps. Cuando Claude Code empieza a trabajar, muestra la tarea actual sobre su cabeza, y cuando se ejecutan subagentes aparecen personajes pequeños que trabajan con él. También puedes acariciarlo, lanzarlo, jugar a la pelota, darle bocadillos y usar juntos un temporizador de enfoque. Si le haces una pregunta, responde brevemente a través de la CLI de Claude, Codex o Antigravity en la que ya hayas iniciado sesión. La interfaz está disponible en 한국어, English, 日本語, 简体中文 y Español.
+
+**Por qué te puede gustar**
+- 👀 Ve lo que hace tu agente de IA **sin cambiar a la terminal**
+- 🔔 Te saluda y te avisa en cuanto **necesita tu respuesta o permiso**
+- 🤖 Funciona con **Claude Code, Codex y Antigravity** a la vez. Sin clave de API: solo lee registros locales
+- 🔒 Todo se ejecuta en tu Mac. Sin cuentas ni rastreo
+
+> Si Claude Buddy te alegró un poco el día, una ⭐ ayuda a que otras personas lo encuentren.
 
 ---
 
