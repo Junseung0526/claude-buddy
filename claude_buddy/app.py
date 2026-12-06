@@ -57,7 +57,7 @@ class Buddy:
         self.grab = None
         self.bubble, self.bubble_until = None, 0.0
         self.ask_win, self.menu_open = None, False
-        self.manual_hidden, self.hidden, self.fullscreen = False, False, False
+        self.manual_hidden, self.hidden, self.fullscreen, self.fs_seen = False, False, False, False
         self.hover_since, self.hover_petted = 0.0, False
         now = time.time()
         self.last = now
@@ -330,8 +330,10 @@ class Buddy:
             for w in self.all_windows():
                 if hide:
                     w.orderOut_(None)
-                else:
+                else:  # 갑자기 튀어나오지 않게 서서히 나타남
+                    w.setAlphaValue_(0.0)
                     w.orderFrontRegardless()
+                    w.animator().setAlphaValue_(1.0)
             for ch in [self.chip, *self.mini_chips.values()]:
                 ch.shown = False
         if self.hidden:
@@ -399,7 +401,10 @@ class Buddy:
 
     def slow_tick(self, now):
         """1초마다: 전체화면 감지, Claude Code 작업, 자리 비움·밤 반응."""
-        self.fullscreen = self.world.fullscreen_front()
+        fs = self.world.fullscreen_front()
+        if fs == self.fs_seen:  # 창이 열리고 닫히는 순간 잠깐 튀는 값은 무시: 2번 연속 같아야 바꿈
+            self.fullscreen = fs
+        self.fs_seen = fs
         c = self.main
         if self.cfg["activity"]:
             self.activity.poll(now)
@@ -449,7 +454,7 @@ class Buddy:
             c.feel("surprised", 0.8)
             c.hop(380, "happy", 1.0)
             c.emote(t("어서와요!"))
-        if now - self.active_since > 50 * 60 and not self.bubble and not self.focus_until:
+        if self.cfg["breaks"] and now - self.active_since > 50 * 60 and not self.bubble and not self.focus_until:
             self.active_since = now
             self.show({"head": t("쉬는 시간"), "text": t("50분째 쉬지 않고 달리는 중이에요! 일어나서 기지개 한 번 켜고 물 한 잔 마셔요.")})
         today = datetime.date.today()
