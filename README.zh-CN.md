@@ -11,6 +11,7 @@
   <a href="https://github.com/Junseung0526/claude-buddy/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/Junseung0526/claude-buddy/total?color=D97757"></a>
   <img alt="macOS Apple Silicon" src="https://img.shields.io/badge/macOS-Apple%20Silicon-black?logo=apple">
   <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white">
+  <a href="https://github.com/Junseung0526/claude-buddy/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Junseung0526/claude-buddy?style=flat&color=D97757&logo=github"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"></a>
 </p>
 
@@ -25,6 +26,14 @@
 ![Claude Code、Antigravity、Codex 角色](docs/characters.png)
 
 一个以 Claude 吉祥物为灵感的像素风角色，会在屏幕底部和其他应用窗口的顶部走来走去。Claude Code 开始工作时，它会在头顶显示当前任务；子代理运行时，会跑出小角色一起干活。你还可以摸摸它、把它扔出去、和它玩球、喂零食，或者一起用专注计时器。向它提问，它会通过你已登录的 Claude、Codex 或 Antigravity CLI 简短回答。界面支持 한국어、English、日本語、简体中文 和 Español。
+
+**你可能会喜欢它的理由**
+- 👀 **不用切到终端**，就能看到 AI 代理正在做什么
+- 🔔 **需要你回答或授权时**，它会挥手并发送通知
+- 🤖 同时支持 **Claude Code、Codex 和 Antigravity**。无需 API 密钥，只读取本机日志
+- 🔒 完全在你的 Mac 上运行。无需账号，没有追踪
+
+> 如果 Claude Buddy 让你的一天更有趣一点，点个 ⭐ 能帮助更多人发现它。
 
 ---
 
