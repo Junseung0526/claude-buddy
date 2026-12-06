@@ -1,6 +1,6 @@
 # Pushing a tag like v1.6.0 builds the app and publishes a GitHub release.
 # Release notes come from that version's section in CHANGELOG.md.
-# Running it by hand (Actions → Release → Run workflow) only builds and uploads the zip as an artifact.
+# Running it by hand (Actions → Release → Run workflow) only builds and uploads the dmg and zip as an artifact.
 name: Release
 
 on:
@@ -29,7 +29,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: Claude-Buddy-macOS-arm64
-          path: dist/Claude-Buddy-macOS-arm64.zip
+          path: |
+            dist/Claude-Buddy-macOS-arm64.dmg
+            dist/Claude-Buddy-macOS-arm64.zip
 
       - name: Publish release
         if: github.ref_type == 'tag'
@@ -45,7 +47,7 @@ jobs:
           cat >> notes.md <<'EOF'
 
           ## Install
-          1. Download `Claude-Buddy-macOS-arm64.zip`, unzip it and move `Claude Buddy.app` to Applications (replace the old one if you have it).
+          1. Download `Claude-Buddy-macOS-arm64.dmg`, open it and drag `Claude Buddy.app` onto the Applications folder (replace the old one if you have it). The `.zip` has the same app.
           2. If macOS blocks the first launch, click **Open Anyway** in System Settings → Privacy & Security, or run:
              ```
              xattr -dr com.apple.quarantine "/Applications/Claude Buddy.app"
@@ -53,5 +55,5 @@ jobs:
 
           Apple Silicon (M1 or later) only. No Python installation needed.
           EOF
-          gh release create "$GITHUB_REF_NAME" dist/Claude-Buddy-macOS-arm64.zip \
+          gh release create "$GITHUB_REF_NAME" dist/Claude-Buddy-macOS-arm64.dmg dist/Claude-Buddy-macOS-arm64.zip \
             --title "Claude Buddy $V" --notes-file notes.md
