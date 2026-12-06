@@ -2,6 +2,12 @@
 
 All notable changes to Claude Buddy. Downloads are on the [Releases](https://github.com/Junseung0526/claude-buddy/releases) page.
 
+## [Unreleased]
+### Changed
+- The 50-minute break reminder is now off by default. Turn it on under Settings → Break reminder every 50 min.
+### Fixed
+- The character no longer pops in abruptly when windows open or close: full-screen detection must agree twice in a row before hiding or showing, and the character fades back in.
+
 ## [1.8.1] - 2026-11-05
 ### Fixed
 - Antigravity (Gemini) CLI: the first turn of a new conversation was not shown as working, because the current CLI logs it as "Streaming conversation" instead of "user message to conversation".
