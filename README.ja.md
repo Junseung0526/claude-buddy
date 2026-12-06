@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Junseung0526/claude-buddy/releases/latest/download/Claude-Buddy-macOS-arm64.zip"><b>⬇ macOS 版をダウンロード</b></a>
+  <a href="https://github.com/Junseung0526/claude-buddy/releases/latest/download/Claude-Buddy-macOS-arm64.dmg"><b>⬇ macOS 版をダウンロード</b></a>
 </p>
 
 <p align="center"><a href="README.md">English</a> · <a href="README.ko.md">한국어</a> · <b>日本語</b> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.es.md">Español</a></p>
@@ -175,11 +175,11 @@ Claude のマスコットをモチーフにしたピクセルアートのキャ�
 
 ### 1. ダウンロード
 
-[Releases](https://github.com/Junseung0526/claude-buddy/releases/latest) から `Claude-Buddy-macOS-arm64.zip` をダウンロードして展開します。
+[Releases](https://github.com/Junseung0526/claude-buddy/releases/latest) から `Claude-Buddy-macOS-arm64.dmg` をダウンロードして開きます。(同じアプリが入った `.zip` もあります。)
 
 ### 2. アプリケーションフォルダへ移動
 
-`Claude Buddy.app` をアプリケーションフォルダへドラッグします。
+開いたウィンドウで `Claude Buddy.app` をアプリケーションフォルダへドラッグします。**アップデート**するときは、先に Claude Buddy を終了してから同じようにドラッグし、**置き換える** を選びます。設定はそのまま残ります。
 
 ### 3. 初回の許可
 
