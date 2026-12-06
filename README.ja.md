@@ -11,6 +11,7 @@
   <a href="https://github.com/Junseung0526/claude-buddy/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/Junseung0526/claude-buddy/total?color=D97757"></a>
   <img alt="macOS Apple Silicon" src="https://img.shields.io/badge/macOS-Apple%20Silicon-black?logo=apple">
   <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white">
+  <a href="https://github.com/Junseung0526/claude-buddy/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Junseung0526/claude-buddy?style=flat&color=D97757&logo=github"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"></a>
 </p>
 
@@ -25,6 +26,14 @@
 ![Claude Code・Antigravity・Codex のキャラクター](docs/characters.png)
 
 Claude のマスコットをモチーフにしたピクセルアートのキャラクターが、画面の下端や他のアプリのウィンドウの上を歩き回ります。Claude Code が作業を始めると、いまの作業を頭の上に表示し、サブエージェントが動くと小さなキャラクターが出てきて一緒に働きます。なでたり、投げたり、ボール遊びやおやつ、集中タイマーも一緒にできます。質問すると、ログイン済みの Claude・Codex・Antigravity CLI を通して短く答えてくれます。画面の表示は 한국어・English・日本語・简体中文・Español に対応しています。
+
+**こんな方におすすめ**
+- 👀 ターミナルを見なくても、AI エージェントが**いま何をしているか**わかります
+- 🔔 **あなたの回答や許可が必要なとき**、手を振って通知します
+- 🤖 **Claude Code・Codex・Antigravity** に同時対応。API キー不要で、Mac のローカルログを読むだけです
+- 🔒 すべて Mac の中で動きます。アカウント登録もトラッキングもありません
+
+> Claude Buddy を気に入っていただけたら、⭐ をいただけると他の人にも見つけてもらいやすくなります。
 
 ---
 
