@@ -11,10 +11,10 @@ if [ ! -x .venv/bin/python ]; then
 fi
 .venv/bin/pip install -q --disable-pip-version-check -r requirements.txt pyinstaller dmgbuild
 
-# 아이콘: 캐릭터를 그려서 .icns로
+# 아이콘: docs/icon.png(1024px)를 .icns로
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
-.venv/bin/python buddy.py --icon "$TMP/icon.png"
+cp docs/icon.png "$TMP/icon.png"
 mkdir "$TMP/icon.iconset"
 for s in 16 32 128 256 512; do
   sips -z $s $s "$TMP/icon.png" --out "$TMP/icon.iconset/icon_${s}x${s}.png" >/dev/null
