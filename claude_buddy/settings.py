@@ -23,7 +23,7 @@ def login_item():
 
 
 SIZES, SPEEDS = (4, 6, 8), (35, 55, 85)
-TOGGLES = ("sound", "notify", "windows", "activity", "updates", "glasses")
+TOGGLES = ("sound", "notify", "breaks", "windows", "activity", "updates", "glasses")
 COLORS = {"#D97757": "주황", "#E58FA8": "분홍", "#5DBB9A": "민트", "#6B9BD8": "파랑", "#9B7BD4": "보라", "#E5B94E": "노랑", "#8E8E93": "회색"}
 HATS = {"none": "없음", "cap": "야구모자", "crown": "왕관", "party": "파티 모자", "beanie": "비니", "bow": "리본"}
 
@@ -91,6 +91,7 @@ def build(b):
         (t("동작"), None),
         (t("소리"), toggle("sound")),
         (t("알림 (확인 필요·긴 작업 완료)"), toggle("notify")),
+        (t("50분마다 쉬는 시간 알림"), toggle("breaks")),
         (t("창 위로 올라가기"), toggle("windows")),
         (t("에이전트 작업 보기"), toggle("activity")),
         (t("질문하기"), None),
