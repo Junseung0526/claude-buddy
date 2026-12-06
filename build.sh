@@ -1,6 +1,6 @@
 #!/bin/bash
 # 독립 실행형 "Claude Buddy.app"을 빌드하고 배포용 zip을 만든다 (Python 설치 없이 실행 가능).
-# 결과: dist/Claude Buddy.app, dist/Claude-Buddy-macOS-<아키텍처>.zip
+# 결과: dist/Claude Buddy.app, dist/Claude-Buddy-macOS-<아키텍처>.zip, .dmg
 set -euo pipefail
 cd "$(dirname "$0")"
 NAME="Claude Buddy"
@@ -9,7 +9,7 @@ VERSION="${VERSION:-1.0.0}"
 if [ ! -x .venv/bin/python ]; then
   "$(command -v python3.14 || command -v python3)" -m venv .venv
 fi
-.venv/bin/pip install -q --disable-pip-version-check -r requirements.txt pyinstaller
+.venv/bin/pip install -q --disable-pip-version-check -r requirements.txt pyinstaller dmgbuild
 
 # 아이콘: 캐릭터를 그려서 .icns로
 TMP="$(mktemp -d)"
@@ -37,5 +37,18 @@ codesign --force --deep --sign - "$APP"  # Info.plist를 고쳤으니 ad-hoc 서
 
 ZIP="dist/Claude-Buddy-macOS-$(uname -m).zip"
 ditto -c -k --keepParent "$APP" "$ZIP"
+# dmg: 열면 앱과 Applications 바로가기가 보여 끌어다 놓기만 하면 설치됨
+DMG="dist/Claude-Buddy-macOS-$(uname -m).dmg"
+# dmgbuild는 Finder 없이 창 배경·아이콘 위치를 써서 CI에서도 됨. background@2x.png는 레티나용으로 자동 사용
+.venv/bin/python - "$APP" "$DMG" "$NAME" <<'PY'
+import sys, dmgbuild
+app, dmg, name = sys.argv[1:]
+dmgbuild.build_dmg(dmg, name, settings={
+    "files": [app], "symlinks": {"Applications": "/Applications"},
+    "background": "docs/dmg/background.png", "window_rect": ((200, 200), (660, 400)),
+    "icon_size": 112, "text_size": 13, "show_status_bar": False, "show_toolbar": False, "show_sidebar": False, "show_pathbar": False, "show_tab_view": False,
+    "icon_locations": {f"{name}.app": (165, 200), "Applications": (495, 200)},
+})
+PY
 echo "완료: $APP"
-echo "배포용: $ZIP"
+echo "배포용: $ZIP, $DMG"
