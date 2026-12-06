@@ -2,7 +2,9 @@
 
 All notable changes to Claude Buddy. Downloads are on the [Releases](https://github.com/Junseung0526/claude-buddy/releases) page.
 
-## [Unreleased]
+## [1.9.0] - 2026-12-06
+### Added
+- A styled `.dmg` download: open it and drag Claude Buddy onto the Applications folder. The `.zip` is still available.
 ### Changed
 - The 50-minute break reminder is now off by default. Turn it on under Settings → Break reminder every 50 min.
 ### Fixed
@@ -91,6 +93,7 @@ All notable changes to Claude Buddy. Downloads are on the [Releases](https://git
 ## [1.0.0] - 2026-10-29
 - First release for macOS (Apple Silicon).
 
+[1.9.0]: https://github.com/Junseung0526/claude-buddy/releases/tag/v1.9.0
 [1.8.1]: https://github.com/Junseung0526/claude-buddy/releases/tag/v1.8.1
 [1.8.0]: https://github.com/Junseung0526/claude-buddy/releases/tag/v1.8.0
 [1.7.1]: https://github.com/Junseung0526/claude-buddy/releases/tag/v1.7.1
