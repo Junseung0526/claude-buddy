@@ -1,8 +1,4 @@
-<p align="center">
-  <img src="docs/icon.png" width="128" alt="Claude Buddy">
-</p>
-
-<h1 align="center">Claude Buddy</h1>
+<p align="center"><img src="docs/banner.png" alt="Claude Buddy: a desktop pet for your AI coding agents"></p>
 
 <p align="center">画面の中を歩き回りながら、<b>Claude Code・Codex・Antigravity がいま何をしているか</b>を見せてくれる macOS デスクトップペット</p>
 
