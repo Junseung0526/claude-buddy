@@ -146,7 +146,7 @@ A pixel-art character inspired by the Claude mascot walks along the bottom of yo
 
 ### 4. Everyday reactions
 - **Away from the keyboard**: after 5 minutes without input it falls asleep, and greets you with "Welcome back!" when you return.
-- **Break reminder**: after 50 minutes of use without a break, it reminds you to stretch.
+- **Break reminder**: after 50 minutes of use without a break, it reminds you to stretch. Off by default; turn it on under Settings → **Break reminder every 50 min**.
 - **Late night**: between midnight and 5 AM it looks sleepy and suggests calling it a day, once per night.
 
 ### 5. Convenience
@@ -245,6 +245,7 @@ Change these in the **Settings** window (menu → **Settings…** or `⌘,`). Va
 | Walking speed | `speed` | Slow / Normal / Fast | Normal (`55`) |
 | Sound | `sound` | On / Off | On |
 | Notifications (needs you, long tasks done) | `notify` | On / Off | On |
+| Break reminder every 50 min | `breaks` | On / Off | Off |
 | Language | `lang` | Use system language (`auto`) / 한국어 (`ko`) / English (`en`) / 日本語 (`ja`) / 简体中文 (`zh`) / Español (`es`) | System language (Korean for people who used the app before languages were added) |
 | Climb on windows | `windows` | On / Off | On |
 | Show agent work | `activity` | On / Off | On |
