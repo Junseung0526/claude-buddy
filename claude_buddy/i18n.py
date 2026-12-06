@@ -71,6 +71,7 @@ TR = {
     "Claude Code 확인 필요": ("Claude Code needs you", "Claude Code: 確認が必要", "Claude Code 需要确认", "Claude Code necesita tu atención"),
     "Claude Code 작업 완료": ("Claude Code finished", "Claude Code: 作業完了", "Claude Code 已完成", "Claude Code terminó"),
     "{n}분 걸린 작업을 마쳤어요": ("Finished a {n}-minute task", "{n}分かかった作業が終わりました", "已完成耗时 {n} 分钟的任务", "Terminó una tarea de {n} min"),
+    "50분마다 쉬는 시간 알림": ("Break reminder every 50 min", "50分ごとに休憩リマインダー", "每 50 分钟提醒休息", "Recordatorio de descanso cada 50 min"),
     "쉬는 시간": ("Break time", "休憩時間", "休息时间", "Hora del descanso"),
     "50분째 쉬지 않고 달리는 중이에요! 일어나서 기지개 한 번 켜고 물 한 잔 마셔요.": (
         "You've been going for 50 minutes straight! Stand up, stretch, and grab some water.",
